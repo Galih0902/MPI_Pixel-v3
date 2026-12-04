@@ -54,8 +54,12 @@ let UL=false;
 /* ===== SERVER TURN (untuk HP yang susah masuk). Isi dari akun layanan TURN Anda, contoh:
    const TURN=[{urls:'turn:ALAMAT:80',username:'NAMA',credential:'KUNCI'},{urls:'turns:ALAMAT:443?transport=tcp',username:'NAMA',credential:'KUNCI'}];
    Biarkan [] untuk memakai pengaturan bawaan. ===== */
-const TURN=[];
-const PO=TURN.length?{config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},...TURN]}}:{};
+const TURN=[
+ {urls:'turn:global.relay.metered.ca:80',username:'081fa2338f7b469bf50754b0',credential:'LXAq6zK2asi0vx/D'},
+ {urls:'turn:global.relay.metered.ca:80?transport=tcp',username:'081fa2338f7b469bf50754b0',credential:'LXAq6zK2asi0vx/D'},
+ {urls:'turn:global.relay.metered.ca:443',username:'081fa2338f7b469bf50754b0',credential:'LXAq6zK2asi0vx/D'},
+ {urls:'turns:global.relay.metered.ca:443?transport=tcp',username:'081fa2338f7b469bf50754b0',credential:'LXAq6zK2asi0vx/D'}
+];const PO=TURN.length?{config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},...TURN]}}:{};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mem={},store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
